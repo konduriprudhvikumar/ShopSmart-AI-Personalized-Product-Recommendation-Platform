@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ShopSmart</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        margin: 40px;
+      }
+
+      input,
+      select,
+      button {
+        padding: 10px;
+        margin: 10px;
+      }
+
+      table {
+        margin: auto;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>ShopSmart</h1>
+
+    <h2>Product Recommendation Engine</h2>
+
+    <form method="POST">
+      <select name="category">
+        <option>Mobile</option>
+
+        <option>Laptop</option>
+
+        <option>Accessories</option>
+      </select>
+
+      <br />
+
+      <input type="number" name="budget" placeholder="Enter Budget" required />
+
+      <br />
+
+      <button type="submit">Recommend Products</button>
+    </form>
+
+    {% if recommendations %}
+
+    <h2>Recommended Products</h2>
+
+    <table>
+      <tr>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Price</th>
+      </tr>
+
+      {% for item in recommendations %}
+
+      <tr>
+        <td>{{ item.Product }}</td>
+
+        <td>{{ item.Category }}</td>
+
+        <td>₹{{ item.Price }}</td>
+      </tr>
+
+      {% endfor %}
+    </table>
+
+    {% endif %}
+  </body>
+</html>
